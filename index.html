@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Props - Find Your Perfect Dream House</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+
+    <base target="_blank">
+</head>
+
+<body>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="overlay-mobile" id="overlayMobile"></div>
+
+    <!-- Mobile Menu -->
+    <div class="site-mobile-menu" id="siteMobileMenu">
+        <div class="site-mobile-menu-header">
+            <button class="site-mobile-menu-close" onclick="closeMobileMenu()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="logo" style="margin-top: 10px;">Props</div>
+        </div>
+        <div class="site-mobile-menu-body">
+            <ul class="site-nav-wrap">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#properties">Properties</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <div class="site-nav">
+        <div class="container">
+            <div class="menu-bg-wrap">
+                <div class="row align-items-center">
+                    <div class="col-6 col-lg-3">
+                        <a href="#" class="logo">Props</a>
+                    </div>
+                    <div class="col-6 col-lg-9 text-lg-end">
+                        <div class="site-navigation d-none d-lg-inline-block">
+                            <ul class="site-menu">
+                                <li class="active"><a href="#home">Home</a></li>
+                                <li><a href="#properties">Properties</a></li>
+                                <li><a href="#services">Services</a></li>
+                                <li><a href="#about">About</a></li>
+                                <li><a href="#contact">Contact Us</a></li>
+                            </ul>
+                        </div>
+                        <button class="burger d-inline-block d-lg-none" onclick="openMobileMenu()">
+                            <span></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero overlay" id="home"
+        style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920');">
+        <div class="container">
+            <div class="row justify-content-center align-items-center">
+                <div class="col-lg-9 text-center">
+                    <h1 class="heading animate-fadeInUp">Find a Perfect Dream House</h1>
+                    <p class="lead animate-fadeInUp delay-1">A small river named Duden flows by their place and supplies
+                        it with the necessary regelialia. It is a paradisematic country.</p>
+                    <div class="narrow-w animate-fadeInUp delay-2">
+                        <form class="form-search">
+                            <input type="text" class="form-control" placeholder="Your ZIP code or City, e.g. New York">
+                            <button type="submit" class="btn">Search</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="features-1">
+        <div class="container">
+            <div class="row">
+                <div class="col-6 col-lg-3">
+                    <div class="box-feature animate-fadeInUp delay-1">
+                        <span class="icon"><i class="fas fa-home"></i></span>
+                        <h3>New Properties</h3>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="box-feature animate-fadeInUp delay-2">
+                        <span class="icon"><i class="fas fa-user-tie"></i></span>
+                        <h3>Contact Agent</h3>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="box-feature animate-fadeInUp delay-3">
+                        <span class="icon"><i class="fas fa-building"></i></span>
+                        <h3>Building for Sale</h3>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="box-feature animate-fadeInUp delay-4">
+                        <span class="icon"><i class="fas fa-house-chimney"></i></span>
+                        <h3>House for Sale</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popular Properties Section -->
+    <div class="section" id="properties">
+        <div class="container">
+            <div class="section-title-wrap">
+                <h2 class="heading">Popular Properties</h2>
+                <a href="#" class="btn btn-primary">View all properties</a>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-lg-4">
+                    <div class="property-item">
+                        <div class="img">
+                            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600"
+                                alt="Property 1">
+                        </div>
+                        <div class="property-content">
+                            <div class="price"><span>$1,291,000</span></div>
+                            <div class="city">5232 California Fake, Ave. 21BC California, USA</div>
+                            <div class="specs d-flex gap-3">
+                                <span><i class="fas fa-bed"></i> 2 beds</span>
+                                <span><i class="fas fa-bath"></i> 2 baths</span>
+                            </div>
+                            <a href="#" class="btn btn-outline-primary" style="padding: 8px 20px; font-size: 13px;">See
+                                details</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="property-item">
+                        <div class="img">
+                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600"
+                                alt="Property 2">
+                        </div>
+                        <div class="property-content">
+                            <div class="price"><span>$1,291,000</span></div>
+                            <div class="city">5232 California Fake, Ave. 21BC California, USA</div>
+                            <div class="specs d-flex gap-3">
+                                <span><i class="fas fa-bed"></i> 2 beds</span>
+                                <span><i class="fas fa-bath"></i> 2 baths</span>
+                            </div>
+                            <a href="#" class="btn btn-outline-primary" style="padding: 8px 20px; font-size: 13px;">See
+                                details</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="property-item">
+                        <div class="img">
+                            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600"
+                                alt="Property 3">
+                        </div>
+                        <div class="property-content">
+                            <div class="price"><span>$1,291,000</span></div>
+                            <div class="city">5232 California Fake, Ave. 21BC California, USA</div>
+                            <div class="specs d-flex gap-3">
+                                <span><i class="fas fa-bed"></i> 2 beds</span>
+                                <span><i class="fas fa-bath"></i> 2 baths</span>
+                            </div>
+                            <a href="#" class="btn btn-outline-primary" style="padding: 8px 20px; font-size: 13px;">See
+                                details</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="property-item">
+                        <div class="img">
+                            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600"
+                                alt="Property 4">
+                        </div>
+                        <div class="property-content">
+                            <div class="price"><span>$1,291,000</span></div>
+                            <div class="city">5232 California Fake, Ave. 21BC California, USA</div>
+                            <div class="specs d-flex gap-3">
+                                <span><i class="fas fa-bed"></i> 2 beds</span>
+                                <span><i class="fas fa-bath"></i> 2 baths</span>
+                            </div>
+                            <a href="#" class="btn btn-outline-primary" style="padding: 8px 20px; font-size: 13px;">See
+                                details</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="property-item">
+                        <div class="img">
+                            <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600"
+                                alt="Property 5">
+                        </div>
+                        <div class="property-content">
+                            <div class="price"><span>$1,291,000</span></div>
+                            <div class="city">5232 California Fake, Ave. 21BC California, USA</div>
+                            <div class="specs d-flex gap-3">
+                                <span><i class="fas fa-bed"></i> 2 beds</span>
+                                <span><i class="fas fa-bath"></i> 2 baths</span>
+                            </div>
+                            <a href="#" class="btn btn-outline-primary" style="padding: 8px 20px; font-size: 13px;">See
+                                details</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="property-item">
+                        <div class="img">
+                            <img src="https://images.unsplash.com/photo-1600585154526-991d5b930e51?w=600"
+                                alt="Property 6">
+                        </div>
+                        <div class="property-content">
+                            <div class="price"><span>$1,291,000</span></div>
+                            <div class="city">5232 California Fake, Ave. 21BC California, USA</div>
+                            <div class="specs d-flex gap-3">
+                                <span><i class="fas fa-bed"></i> 2 beds</span>
+                                <span><i class="fas fa-bath"></i> 2 baths</span>
+                            </div>
+                            <a href="#" class="btn btn-outline-primary" style="padding: 8px 20px; font-size: 13px;">See
+                                details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="property-nav">
+                <span class="active">1</span>
+                <span>2</span>
+                <span>3</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- About / Why Choose Us Section -->
+    <div class="about-section" id="about">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <div class="img-about">
+                        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800" alt="About">
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="heading mb-4">Why Choose Us</h2>
+                    <p class="mb-4" style="color: var(--gray); font-size: 14px; line-height: 1.8;">Far far away, behind
+                        the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.
+                        Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language
+                        ocean.</p>
+
+                    <div class="feature-h">
+                        <div class="wrap-icon">
+                            <i class="fas fa-medal"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h3 class="heading">Quality Properties</h3>
+                            <p>Far far away, behind the word mountains, far from the countries.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-h">
+                        <div class="wrap-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h3 class="heading">Top Rated Agents</h3>
+                            <p>Far far away, behind the word mountains, far from the countries.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-h">
+                        <div class="wrap-icon">
+                            <i class="fas fa-file-contract"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h3 class="heading">Easy Transactions</h3>
+                            <p>Far far away, behind the word mountains, far from the countries.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Counter Section -->
+    <div class="counter-section" id="services">
+        <div class="container">
+            <div class="row">
+                <div class="col-6 col-lg-3 mb-4 mb-lg-0">
+                    <div class="counter-wrap">
+                        <span class="number">3298</span>
+                        <span class="caption"># of Buy Properties</span>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3 mb-4 mb-lg-0">
+                    <div class="counter-wrap">
+                        <span class="number">2181</span>
+                        <span class="caption"># of Sell Properties</span>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3 mb-4 mb-lg-0">
+                    <div class="counter-wrap">
+                        <span class="number">9316</span>
+                        <span class="caption"># of All Properties</span>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="counter-wrap">
+                        <span class="number">7191</span>
+                        <span class="caption"># of Agents</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials Section -->
+    <div class="testimonial-section">
+        <div class="container">
+            <h2 class="heading">Customer Says</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-4">
+                    <div class="person">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&h=200&fit=crop&crop=face"
+                            alt="James Smith">
+                        <div class="person-contents">
+                            <h2><a href="#">James Smith</a></h2>
+                            <span class="position">Designer, Co-founder</span>
+                            <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
+                                there live the blind texts. Separated they live in Bookmarksgrove right at the coast of
+                                the Semantics, a large language ocean.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="person">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&h=200&fit=crop&crop=face"
+                            alt="Carol Houston">
+                        <div class="person-contents">
+                            <h2><a href="#">Carol Houston</a></h2>
+                            <span class="position">Designer, Co-founder</span>
+                            <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
+                                there live the blind texts. Separated they live in Bookmarksgrove right at the coast of
+                                the Semantics, a large language ocean.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="person">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&h=200&fit=crop&crop=face"
+                            alt="Synthia Cameron">
+                        <div class="person-contents">
+                            <h2><a href="#">Synthia Cameron</a></h2>
+                            <span class="position">Designer, Co-founder</span>
+                            <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
+                                there live the blind texts. Separated they live in Bookmarksgrove right at the coast of
+                                the Semantics, a large language ocean.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer" id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="widget">
+                        <h3>Contact</h3>
+                        <p style="color: #777; margin-bottom: 20px;">203 Fake St. Mountain View, San Francisco,
+                            California, USA</p>
+                        <p><a href="tel:+1234567890">+1 234 5678 90</a></p>
+                        <p><a href="mailto:info@props.com">info@props.com</a></p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="widget">
+                        <h3>Sources</h3>
+                        <ul class="links">
+                            <li><a href="#">About us</a></li>
+                            <li><a href="#">Services</a></li>
+                            <li><a href="#">Vision</a></li>
+                            <li><a href="#">Mission</a></li>
+                            <li><a href="#">Terms</a></li>
+                            <li><a href="#">Privacy</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="widget">
+                        <h3>Links</h3>
+                        <ul class="links">
+                            <li><a href="#">About us</a></li>
+                            <li><a href="#">Services</a></li>
+                            <li><a href="#">Vision</a></li>
+                            <li><a href="#">Mission</a></li>
+                            <li><a href="#">Terms</a></li>
+                            <li><a href="#">Privacy</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-5">
+                <div class="col-lg-6">
+                    <p style="color: #777;">Copyright &copy; 2026 All rights reserved | Pratyush Maharjan<i
+                            class="fas fa-heart" style="color: var(--pink);"></i><a href="#"
+                            style="color: var(--primary);"></a></p>
+                </div>
+                <div class="col-lg-6 text-lg-end">
+                    <ul class="social">
+                        <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+                        <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
