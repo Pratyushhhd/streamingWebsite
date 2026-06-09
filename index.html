@@ -3,50 +3,92 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GoalStream | Live Football Streaming</title>
+<meta name="description" content="GoalStream — Live football scores, match highlights, league standings, and breaking news. Real-time coverage of Premier League, La Liga, Champions League, Bundesliga, Serie A, and Ligue 1.">
+<meta name="theme-color" content="#0a0e0a">
+<meta name="color-scheme" content="dark">
+
+<!-- Open Graph -->
+<meta property="og:title" content="GoalStream | Live Football Streaming & Scores">
+<meta property="og:description" content="Real-time football scores, highlights, and standings from the world's top leagues.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200&h=630&fit=crop">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GoalStream | Live Football Streaming & Scores">
+<meta name="twitter:description" content="Real-time football scores, highlights, and standings from the world's top leagues.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200&h=630&fit=crop">
+
+<title>GoalStream | Live Football Scores, Highlights & Standings</title>
+
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=192&h=192&fit=crop">
+
+<!-- Preconnect to critical origins -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="preconnect" href="https://www.thesportsdb.com">
+<link rel="preconnect" href="https://upload.wikimedia.org">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://ui-avatars.com">
+<link rel="preconnect" href="https://www.youtube.com">
+
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="style.css">
+<base target="_blank">
 </head>
 <body>
 
-<!-- Mobile Menu Button (outside navbar, fixed top-left on mobile) -->
-<button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+<noscript>
+  <div style="position:fixed;inset:0;z-index:9999;background:#0a0e0a;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;">
+    <div>
+      <i class="fas fa-futbol" style="font-size:48px;color:#00c853;margin-bottom:16px;display:block;"></i>
+      <h2 style="font-family:Oswald,sans-serif;font-size:24px;color:#f0f4f0;margin-bottom:8px;">JavaScript Required</h2>
+      <p style="color:#8a9e8a;max-width:400px;line-height:1.6;">GoalStream requires JavaScript to fetch live scores and render content. Please enable JavaScript in your browser settings to continue.</p>
+    </div>
+  </div>
+</noscript>
+
+<!-- Offline indicator -->
+<div id="offlineBar" class="offline-bar" role="status" aria-live="polite" aria-atomic="true">
+  <i class="fas fa-wifi-slash" aria-hidden="true"></i>
+  <span>You are offline. Some features may be unavailable.</span>
+</div>
+
+<button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileSidebar">
   <span></span><span></span><span></span>
 </button>
 
-<!-- Mobile Sidebar -->
-<div class="mobile-sidebar" id="mobileSidebar">
+<div class="mobile-sidebar" id="mobileSidebar" role="dialog" aria-modal="true" aria-label="Mobile navigation">
   <div class="mobile-sidebar-header">
-    <a href="#" class="logo"><i class="fas fa-futbol"></i> Goal<span>Stream</span></a>
-    <button class="close-sidebar-btn" id="closeSidebarBtn"><i class="fas fa-times"></i></button>
+    <a href="#" class="logo" aria-label="GoalStream home"><i class="fas fa-futbol" aria-hidden="true"></i> Goal<span>Stream</span></a>
+    <button class="close-sidebar-btn" id="closeSidebarBtn" aria-label="Close menu"><i class="fas fa-times" aria-hidden="true"></i></button>
   </div>
-  <nav class="mobile-nav" id="mobileNav">
-    <a href="#" class="active" data-page="live"><i class="fas fa-play"></i> Live</a>
-    <a href="#" data-page="leagues"><i class="fas fa-trophy"></i> Leagues</a>
-    <a href="#" data-page="highlights"><i class="fas fa-video"></i> Highlights</a>
-    <a href="#" data-page="news"><i class="fas fa-newspaper"></i> News</a>
-    <a href="#" data-page="standings"><i class="fas fa-list-ol"></i> Standings</a>
-    <a href="#" data-page="favorites"><i class="fas fa-heart"></i> Favorites</a>
-    <a href="#" data-page="profile"><i class="fas fa-user"></i> Profile</a>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="#" class="active" data-page="live"><i class="fas fa-play" aria-hidden="true"></i> Live</a>
+    <a href="#" data-page="leagues"><i class="fas fa-trophy" aria-hidden="true"></i> Leagues</a>
+    <a href="#" data-page="highlights"><i class="fas fa-video" aria-hidden="true"></i> Highlights</a>
+    <a href="#" data-page="news"><i class="fas fa-newspaper" aria-hidden="true"></i> News</a>
+    <a href="#" data-page="standings"><i class="fas fa-list-ol" aria-hidden="true"></i> Standings</a>
+    <a href="#" data-page="favorites"><i class="fas fa-heart" aria-hidden="true"></i> Favorites</a>
+    <a href="#" data-page="profile"><i class="fas fa-user" aria-hidden="true"></i> Profile</a>
   </nav>
 </div>
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
 
-<!-- Navbar -->
-<nav class="navbar">
+<nav class="navbar" role="navigation" aria-label="Main">
   <div class="nav-container">
-    <a href="#" class="logo" onclick="navigate('live');return false;">
-      <i class="fas fa-futbol"></i> Goal<span>Stream</span>
+    <a href="#" class="logo" onclick="navigate('live');return false;" aria-label="GoalStream home">
+      <i class="fas fa-futbol" aria-hidden="true"></i> Goal<span>Stream</span>
     </a>
     <div class="nav-search">
-      <i class="fas fa-search"></i>
-      <input type="text" id="searchInput" placeholder="Search teams, leagues, matches...">
-      <div class="search-results" id="searchResults"></div>
+      <i class="fas fa-search" aria-hidden="true"></i>
+      <input type="text" id="searchInput" placeholder="Search teams, leagues, matches..." aria-label="Search" autocomplete="off">
+      <div class="search-results" id="searchResults" role="listbox" aria-label="Search results"></div>
     </div>
-    <nav class="nav-links" id="navLinks">
+    <nav class="nav-links" id="navLinks" aria-label="Desktop">
       <a class="nav-link active" data-page="live"       onclick="navigate('live');return false;"       href="#">Live</a>
       <a class="nav-link"        data-page="leagues"    onclick="navigate('leagues');return false;"    href="#">Leagues</a>
       <a class="nav-link"        data-page="highlights" onclick="navigate('highlights');return false;" href="#">Highlights</a>
@@ -56,94 +98,107 @@
       <a class="nav-link"        data-page="profile"    onclick="navigate('profile');return false;"    href="#">Profile</a>
     </nav>
     <div class="nav-actions">
-      <button class="btn-icon" id="notificationBtn">
-        <i class="fas fa-bell"></i>
-        <span class="badge" id="notifBadge">3</span>
+      <button class="btn-icon" id="notificationBtn" aria-label="Notifications" aria-expanded="false" aria-controls="notifPanel">
+        <i class="fas fa-bell" aria-hidden="true"></i>
+        <span class="badge" id="notifBadge" aria-label="2 unread notifications">2</span>
       </button>
       <div class="user-menu">
-        <button class="user-avatar" id="userAvatarBtn">
-          <img src="https://ui-avatars.com/api/?name=John+Doe&background=00c853&color=000&bold=true" alt="User">
+        <button class="user-avatar" id="userAvatarBtn" aria-label="User menu" aria-expanded="false" aria-controls="userDropdown">
+          <img src="https://ui-avatars.com/api/?name=John+Doe&background=00c853&color=000&bold=true" alt="John Doe" loading="eager" fetchpriority="high">
         </button>
-        <div class="user-dropdown" id="userDropdown">
-          <a href="#" onclick="navigate('profile');return false;"><i class="fas fa-user"></i> Profile</a>
-          <a href="#" onclick="navigate('favorites');return false;"><i class="fas fa-heart"></i> Favorites</a>
-          <a href="#" onclick="navigate('standings');return false;"><i class="fas fa-list-ol"></i> Standings</a>
+        <div class="user-dropdown" id="userDropdown" role="menu">
+          <a href="#" role="menuitem" onclick="navigate('profile');return false;"><i class="fas fa-user" aria-hidden="true"></i> Profile</a>
+          <a href="#" role="menuitem" onclick="navigate('favorites');return false;"><i class="fas fa-heart" aria-hidden="true"></i> Favorites</a>
+          <a href="#" role="menuitem" onclick="navigate('standings');return false;"><i class="fas fa-list-ol" aria-hidden="true"></i> Standings</a>
           <hr>
-          <a href="#" onclick="showToast('Signed out','info');return false;"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+          <a href="#" role="menuitem" onclick="showToast('Signed out','info');return false;"><i class="fas fa-sign-out-alt" aria-hidden="true"></i> Sign Out</a>
         </div>
       </div>
     </div>
   </div>
 </nav>
 
-<!-- Notification Panel -->
-<div class="notif-panel" id="notifPanel">
+<div class="notif-panel" id="notifPanel" role="dialog" aria-label="Notifications" aria-modal="false">
   <div class="notif-header">
     <h4>Notifications</h4>
-    <span class="mark-all" onclick="markAllRead()">Mark all read</span>
+    <span class="mark-all" onclick="markAllRead()" role="button" tabindex="0">Mark all read</span>
   </div>
-  <div class="notif-item">
-    <span class="notif-dot"></span>
+  <div class="notif-item" role="listitem">
+    <span class="notif-dot" aria-hidden="true"></span>
     <div>
-      <div class="notif-text"><b>Chelsea vs Liverpool</b> is now live! 67' — Score 1-1</div>
-      <div class="notif-time">2 minutes ago</div>
+      <div class="notif-text"><b>PSG</b> win their first-ever Champions League! 5-0 vs Inter Milan</div>
+      <div class="notif-time">1 day ago</div>
     </div>
   </div>
-  <div class="notif-item">
-    <span class="notif-dot"></span>
+  <div class="notif-item" role="listitem">
+    <span class="notif-dot" aria-hidden="true"></span>
     <div>
-      <div class="notif-text"><b>Haaland</b> scores for Man City! 3-1 vs Brighton</div>
-      <div class="notif-time">15 minutes ago</div>
-    </div>
-  </div>
-  <div class="notif-item">
-    <span class="notif-dot"></span>
-    <div>
-      <div class="notif-text">El Clasico highlights are now available</div>
-      <div class="notif-time">1 hour ago</div>
+      <div class="notif-text">Champions League final highlights are now available</div>
+      <div class="notif-time">2 hours ago</div>
     </div>
   </div>
 </div>
 
-<!-- Main Content -->
-<main class="main-content">
+<main class="main-content" role="main">
 
   <!-- LIVE PAGE -->
-  <section class="page-section active" id="page-live">
+  <section class="page-section active" id="page-live" aria-label="Live matches">
     <div class="hero">
-      <div class="hero-bg"></div>
+      <div class="hero-bg" aria-hidden="true"></div>
       <div class="hero-content">
-        <span class="live-badge"><span class="dot"></span> LIVE NOW</span>
+        <span class="live-badge" style="background:rgba(0,200,83,0.15);border-color:rgba(0,200,83,0.3);color:var(--green);">
+          <i class="fas fa-trophy" aria-hidden="true"></i> CHAMPIONS LEAGUE WINNERS
+        </span>
         <div class="hero-teams">
           <div class="hero-team">
-            <img src="https://upload.wikimedia.org/wikipedia/en/c/cc/Chelsea_FC.svg" alt="Chelsea"
-                 onerror="this.src='https://ui-avatars.com/api/?name=CHE&background=034694&color=fff&size=80'">
-            <h2>Chelsea</h2>
+            <img src="https://upload.wikimedia.org/wikipedia/en/a/a7/Paris_Saint-Germain_F.C..svg" alt="PSG"
+                 fetchpriority="high" loading="eager"
+                 onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=PSG&background=004170&color=fff&size=80'">
+            <h2>PSG</h2>
           </div>
           <div class="hero-score">
-            <span class="score">1 - 1</span>
-            <span class="time">67'</span>
+            <span class="score">5 - 0</span>
+            <span class="time">FT</span>
           </div>
           <div class="hero-team">
-            <img src="https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg" alt="Liverpool"
-                 onerror="this.src='https://ui-avatars.com/api/?name=LIV&background=c8102e&color=fff&size=80'">
-            <h2>Liverpool</h2>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/FC_Internazionale_Milano_2021.svg" alt="Inter Milan"
+                 fetchpriority="high" loading="eager"
+                 onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=INT&background=010E80&color=fff&size=80'">
+            <h2>Inter Milan</h2>
           </div>
         </div>
         <div class="hero-meta">
-          <span><i class="fas fa-trophy"></i> Premier League</span>
-          <span><i class="fas fa-map-marker-alt"></i> Stamford Bridge</span>
-          <span><i class="fas fa-clock"></i> 2nd Half</span>
+          <span><i class="fas fa-trophy" aria-hidden="true"></i> Champions League Final 2025</span>
+          <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Allianz Arena, Munich</span>
+          <span><i class="fas fa-calendar" aria-hidden="true"></i> May 31, 2025</span>
         </div>
-        <button class="btn-hero" onclick="openPlayer('Chelsea vs Liverpool','Premier League')">
-          <i class="fas fa-play"></i> Watch Live
+        <button class="btn-hero" onclick="openYouTubePlayer('7RA3UXERR10','PSG 5-0 Inter Milan | Champions League Final 2025 Highlights')">
+          <i class="fab fa-youtube" aria-hidden="true"></i> Watch Highlights
         </button>
       </div>
     </div>
 
+    <div class="live-score-center">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fas fa-broadcast-tower" aria-hidden="true"></i>
+          Live Score Center
+        </h2>
+        <div>
+          <div class="live-indicator">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Auto Refresh: 30s
+          </div>
+          <div id="lastUpdated"></div>
+        </div>
+      </div>
+      <div id="liveScoreGrid" class="matches-grid"></div>
+    </div>
+
     <div class="section-header">
-      <h2 class="section-title"><i class="fas fa-futbol"></i> Today's Matches</h2>
+      <h2 class="section-title"><i class="fas fa-futbol" aria-hidden="true"></i> Today's Matches</h2>
       <div class="filters">
+        <label for="leagueFilter" class="visually-hidden">Filter by league</label>
         <select id="leagueFilter" onchange="renderMatches()">
           <option value="all">All Leagues</option>
           <option value="Premier League">Premier League</option>
@@ -153,6 +208,7 @@
           <option value="Serie A">Serie A</option>
           <option value="Ligue 1">Ligue 1</option>
         </select>
+        <label for="statusFilter" class="visually-hidden">Filter by status</label>
         <select id="statusFilter" onchange="renderMatches()">
           <option value="all">All Status</option>
           <option value="live">Live Now</option>
@@ -165,28 +221,40 @@
   </section>
 
   <!-- LEAGUES PAGE -->
-  <section class="page-section" id="page-leagues">
+  <section class="page-section" id="page-leagues" aria-label="Leagues">
     <div class="section-header">
-      <h2 class="section-title"><i class="fas fa-trophy"></i> Featured Leagues</h2>
+      <h2 class="section-title"><i class="fas fa-trophy" aria-hidden="true"></i> Featured Leagues</h2>
     </div>
     <div class="leagues-grid" id="leaguesGrid"></div>
     <div id="leagueMatchesSection" style="display:none;">
       <div class="section-header">
         <h2 class="section-title" id="leagueMatchesTitle"></h2>
-        <button onclick="document.getElementById('leagueMatchesSection').style.display='none'"
-          style="color:var(--text3);font-size:13px;display:flex;align-items:center;gap:6px;border:1px solid var(--border);padding:6px 14px;border-radius:7px;cursor:pointer;">
-          <i class="fas fa-arrow-left"></i> Back
-        </button>
+        <div style="display:flex;gap:10px;">
+          <button onclick="showLeagueHighlights()" class="btn-league-action" style="background:var(--green);color:#000;">
+            <i class="fas fa-video" aria-hidden="true"></i> Highlights
+          </button>
+          <button onclick="document.getElementById('leagueMatchesSection').style.display='none'" class="btn-league-action" style="color:var(--text3);border:1px solid var(--border);">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i> Back
+          </button>
+        </div>
       </div>
       <div class="matches-grid" id="leagueMatchesGrid"></div>
+      <div id="leagueHighlightsSection" style="display:none;margin-top:20px;">
+        <div class="section-header">
+          <h3 class="section-title" style="font-size:16px;"><i class="fas fa-video" aria-hidden="true"></i> League Highlights</h3>
+          <button onclick="document.getElementById('leagueHighlightsSection').style.display='none'" class="btn-league-action" style="color:var(--text3);border:1px solid var(--border);font-size:12px;">Hide</button>
+        </div>
+        <div class="highlights-grid" id="leagueHighlightsGrid"></div>
+      </div>
     </div>
   </section>
 
   <!-- HIGHLIGHTS PAGE -->
-  <section class="page-section" id="page-highlights">
+  <section class="page-section" id="page-highlights" aria-label="Highlights">
     <div class="section-header">
-      <h2 class="section-title"><i class="fas fa-video"></i> Match Highlights</h2>
+      <h2 class="section-title"><i class="fas fa-video" aria-hidden="true"></i> Match Highlights</h2>
       <div class="filters">
+        <label for="highlightFilter" class="visually-hidden">Filter highlights</label>
         <select id="highlightFilter" onchange="renderHighlights()">
           <option value="all">All Highlights</option>
           <option value="Today">Today</option>
@@ -201,47 +269,47 @@
   </section>
 
   <!-- NEWS PAGE -->
-  <section class="page-section" id="page-news">
+  <section class="page-section" id="page-news" aria-label="News">
     <div class="section-header">
-      <h2 class="section-title"><i class="fas fa-newspaper"></i> Latest News</h2>
-      <div class="tabs" id="newsTabs">
-        <button class="tab active" onclick="filterNews(this,'all')">All</button>
-        <button class="tab" onclick="filterNews(this,'Transfer')">Transfers</button>
-        <button class="tab" onclick="filterNews(this,'Injury')">Injuries</button>
-        <button class="tab" onclick="filterNews(this,'Match')">Match Reports</button>
-        <button class="tab" onclick="filterNews(this,'Analysis')">Analysis</button>
+      <h2 class="section-title"><i class="fas fa-newspaper" aria-hidden="true"></i> Latest News</h2>
+      <div class="tabs" id="newsTabs" role="tablist">
+        <button class="tab active" role="tab" aria-selected="true"  onclick="filterNews(this,'all')">All</button>
+        <button class="tab"        role="tab" aria-selected="false" onclick="filterNews(this,'Transfer')">Transfers</button>
+        <button class="tab"        role="tab" aria-selected="false" onclick="filterNews(this,'Injury')">Injuries</button>
+        <button class="tab"        role="tab" aria-selected="false" onclick="filterNews(this,'Match')">Match Reports</button>
+        <button class="tab"        role="tab" aria-selected="false" onclick="filterNews(this,'Analysis')">Analysis</button>
       </div>
     </div>
     <div class="news-grid" id="newsGrid"></div>
   </section>
 
   <!-- STANDINGS PAGE -->
-  <section class="page-section" id="page-standings">
+  <section class="page-section" id="page-standings" aria-label="Standings">
     <div class="section-header">
-      <h2 class="section-title"><i class="fas fa-list-ol"></i> League Standings</h2>
+      <h2 class="section-title"><i class="fas fa-list-ol" aria-hidden="true"></i> League Standings</h2>
     </div>
-    <div class="standings-tabs" id="standingsTabs"></div>
+    <div class="standings-tabs" id="standingsTabs" role="tablist"></div>
     <div class="standings-table-wrap" id="standingsTableWrap"></div>
   </section>
 
   <!-- FAVORITES PAGE -->
-  <section class="page-section" id="page-favorites">
+  <section class="page-section" id="page-favorites" aria-label="Favorites">
     <div class="section-header">
-      <h2 class="section-title"><i class="fas fa-heart"></i> My Favorites</h2>
+      <h2 class="section-title"><i class="fas fa-heart" aria-hidden="true"></i> My Favorites</h2>
     </div>
     <div class="matches-grid" id="favoritesGrid"></div>
   </section>
 
   <!-- PROFILE PAGE -->
-  <section class="page-section" id="page-profile">
+  <section class="page-section" id="page-profile" aria-label="Profile">
     <div class="section-header">
-      <h2 class="section-title"><i class="fas fa-user"></i> My Profile</h2>
+      <h2 class="section-title"><i class="fas fa-user" aria-hidden="true"></i> My Profile</h2>
     </div>
     <div class="profile-layout">
       <div>
         <div class="profile-card">
           <div class="profile-avatar">
-            <img src="https://ui-avatars.com/api/?name=John+Doe&background=00c853&color=000&bold=true&size=90" alt="User">
+            <img src="https://ui-avatars.com/api/?name=John+Doe&background=00c853&color=000&bold=true&size=90" alt="John Doe" loading="eager">
           </div>
           <div class="profile-name">John Doe</div>
           <div class="profile-email">john.doe@email.com</div>
@@ -256,14 +324,14 @@
       </div>
       <div class="profile-main">
         <div class="settings-section">
-          <h4><i class="fas fa-bell"></i> Notifications</h4>
+          <h4><i class="fas fa-bell" aria-hidden="true"></i> Notifications</h4>
           <div class="setting-row"><div class="setting-info"><h5>Match Alerts</h5><p>Get notified when your favorite team kicks off</p></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
           <div class="setting-row"><div class="setting-info"><h5>Goal Alerts</h5><p>Real-time goal notifications</p></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
           <div class="setting-row"><div class="setting-info"><h5>Transfer News</h5><p>Breaking transfer rumours and confirmations</p></div><label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label></div>
           <div class="setting-row"><div class="setting-info"><h5>Highlight Releases</h5><p>When new highlights are available</p></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
         </div>
         <div class="settings-section">
-          <h4><i class="fas fa-tv"></i> Streaming Preferences</h4>
+          <h4><i class="fas fa-tv" aria-hidden="true"></i> Streaming Preferences</h4>
           <div class="setting-row"><div class="setting-info"><h5>Auto-play</h5><p>Automatically play next match highlight</p></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
           <div class="setting-row"><div class="setting-info"><h5>HD Quality</h5><p>Default to 1080p when available</p></div><label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
           <div class="setting-row">
@@ -274,9 +342,9 @@
           </div>
         </div>
         <div class="settings-section">
-          <h4><i class="fas fa-shield-alt"></i> Account</h4>
-          <div class="setting-row"><div class="setting-info"><h5>Change Password</h5><p>Update your login credentials</p></div><button onclick="showToast('Feature coming soon','info')" style="border:1px solid var(--border2);color:var(--text2);font-size:12px;padding:6px 16px;border-radius:7px;cursor:pointer;">Update</button></div>
-          <div class="setting-row"><div class="setting-info"><h5>Subscription Plan</h5><p>GoalStream Pro — renews Jan 1</p></div><button onclick="showToast('Manage subscription','info')" style="background:var(--green);color:#000;font-size:12px;font-weight:600;padding:6px 16px;border-radius:7px;cursor:pointer;">Manage</button></div>
+          <h4><i class="fas fa-shield-alt" aria-hidden="true"></i> Account</h4>
+          <div class="setting-row"><div class="setting-info"><h5>Change Password</h5><p>Update your login credentials</p></div><button onclick="showToast('Feature coming soon','info')" class="btn-setting">Update</button></div>
+          <div class="setting-row"><div class="setting-info"><h5>Subscription Plan</h5><p>GoalStream Pro — renews Jan 1</p></div><button onclick="showToast('Manage subscription','info')" class="btn-setting btn-setting-primary">Manage</button></div>
         </div>
       </div>
     </div>
@@ -285,42 +353,33 @@
 </main>
 
 <!-- Video Player Modal -->
-<div class="player-overlay" id="playerOverlay" onclick="closePlayerOutside(event)">
+<div class="player-overlay" id="playerOverlay" onclick="closePlayerOutside(event)" role="dialog" aria-modal="true" aria-label="Video player">
   <div class="player-modal" id="playerModal">
     <div class="player-header">
       <div class="player-title">
-        <span class="live-badge" style="font-size:10px;padding:3px 10px;"><span class="dot"></span> LIVE</span>
+        <span class="live-badge" style="font-size:10px;padding:3px 10px;background:rgba(0,200,83,0.15);border-color:rgba(0,200,83,0.3);color:var(--green);">
+          <i class="fas fa-play" aria-hidden="true"></i> HIGHLIGHTS
+        </span>
         <span id="playerTitle">Match</span>
       </div>
-      <button class="player-close" onclick="closePlayer()"><i class="fas fa-times"></i></button>
+      <button class="player-close" onclick="closePlayer()" aria-label="Close player"><i class="fas fa-times" aria-hidden="true"></i></button>
     </div>
-    <div class="player-screen">
-      <div class="player-placeholder">
-        <i class="fas fa-futbol"></i>
-        <p>Live stream would load here</p>
-        <p style="font-size:12px;margin-top:6px;color:var(--text3);">Connect your streaming source in settings</p>
+    <div class="player-screen" id="playerScreen" style="position:relative;aspect-ratio:16/9;background:#000;">
+      <div class="player-placeholder" id="playerPlaceholder">
+        <i class="fas fa-futbol" aria-hidden="true"></i>
+        <p>Select a highlight to play</p>
       </div>
     </div>
-    <div class="player-controls">
-      <div class="player-progress" id="playerProgress" onclick="seekPlayer(event)">
-        <div class="player-progress-fill" id="playerProgressFill"></div>
-      </div>
-      <div class="player-btns">
-        <button class="player-btn" onclick="showToast('Rewind 10s','info')"><i class="fas fa-backward"></i></button>
-        <button class="player-btn play-main" id="playMainBtn" onclick="togglePlay()"><i class="fas fa-pause"></i></button>
-        <button class="player-btn" onclick="showToast('Forward 10s','info')"><i class="fas fa-forward"></i></button>
-        <button class="player-btn" onclick="toggleMute(this)"><i class="fas fa-volume-up"></i></button>
-        <span class="player-time" id="playerTime">67' / 90'</span>
-        <button class="player-btn" style="margin-left:auto" onclick="showToast('Fullscreen mode','info')"><i class="fas fa-expand"></i></button>
-        <button class="player-btn" onclick="showToast('Picture-in-picture','info')"><i class="fas fa-external-link-alt"></i></button>
+    <div class="player-controls" id="playerControls">
+      <div class="player-btns" style="justify-content:center;padding:8px 0;">
+        <button class="player-btn" onclick="toggleFullscreen()" aria-label="Fullscreen"><i class="fas fa-expand" aria-hidden="true"></i> Fullscreen</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Toast Container -->
-<div class="toast-container" id="toastContainer"></div>
+<div class="toast-container" id="toastContainer" role="region" aria-label="Notifications"></div>
 
-<script src="script.js"></script>
+<script src="script.js" defer></script>
 </body>
 </html>
